@@ -1,4 +1,5 @@
 name: 07 - Union Expression
+run-name: 07 + Using Experssions | DEBUG - ${{ inputs.debug && 'ON' ||  "OFF" }}
 
 on:
   push:
