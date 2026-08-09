@@ -8,9 +8,16 @@ on:
              type: boolean
              default: false
 
+env:
+   MY_WORKFLOW_VAR: "workflow"
+   MY_OUTPUT_VAR: "workflow"
+
 jobs:
    echo-data:
         runs-on: ubuntu-latest
+        env:
+           MY_JOB_VAR: "job"
+           MY_OVERRIDE_VAR: "job"
         steps:
            - name: Display information
              run: |
@@ -23,4 +30,16 @@ jobs:
                 echo "RUN_NUMBER: ${{ github.run_number }}"
            - name: Retrireve Variables
              run: |
-                echo "Variable value: ${{ vars.MY_VAR }}"
+                  echo "Variable value: ${{ vars.MY_VAR }}"
+           - name: Print Env Variables
+             env:
+                MY_OVERWRITTEN_VAR: "step"
+             run: |
+                echo "WORKFLOW ENV: ${{ env.MY_OVERWRITTEN_VAR }}"
+                echo "OVERRIDE ENV: ${{ env.MY_OVERWRITTEN_VAR }}"
+           - name: Print Env Variablee
+             run: |
+                echo "WORKFLOW ENV: ${{ env.MY_WORKFLOW_VAR }}"
+                echo "OVERRIDE ENV: ${{ env.MY_OVERRIDE_VAR }}"
+             
+                
