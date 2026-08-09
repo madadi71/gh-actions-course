@@ -41,5 +41,12 @@ jobs:
              run: |
                 echo "WORKFLOW ENV: ${{ env.MY_WORKFLOW_VAR }}"
                 echo "OVERRIDE ENV: ${{ env.MY_OVERRIDE_VAR }}"
+   echo-data2:
+            runs-on: ubuntu-latest
+            steps:
+               - name: Print Env Variables
+                 run: |
+                     echo "WORKFLOW ENV: $env.MY_WORKFLOW_VAR"
+                     echo "OVERRIDE ENV: $env.MY_OVERRIDE_VAR"
              
                 
