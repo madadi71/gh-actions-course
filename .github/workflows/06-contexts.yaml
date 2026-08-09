@@ -1,0 +1,20 @@
+name: 06 - Contexts
+  
+on: push
+
+jobs:
+   echo-data:
+        runs-on: ubuntu-latest
+        steps:
+           - name: Display information
+             run: |
+                echo "Event Name: ${{ github.event_name }}"
+                echo "REF: ${{ github.ref }}"
+                echo "SHA: ${{ github.sha }}"
+                echo "ACTOR: ${{ github.actor }}"
+                echo "WORKFLOW: ${{ github.workflow }}"
+                echo "RUN_ID: ${{ github.run_id }}"
+                echo "RUN_NUMBER: ${{ github.run_number }}"
+           - name: Retrireve Variables
+             run: |
+                echo "Variable value: ${{ vars.MY_VAR }}"
