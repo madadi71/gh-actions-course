@@ -9,7 +9,7 @@ on:
            default: true
 
 jobs:
-  lint-bulid:
+  lint-build:
     runs-on: ubuntu-latest
     steps:
       - name: Lint and build
@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Run unit tests
         run: echo "Running tests..."
-      - name: Falling tests
+      - name: Failing tests
         if: ${{ !inputs.pass-unit-test }}
         run: exit 1
   deploy-nonprod:
