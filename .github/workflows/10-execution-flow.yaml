@@ -47,7 +47,7 @@ jobs:
   deploy-prod:
       runs-on: ubuntu-latest
       needs:
-          - e2e-tests
+          - e2e-test
           - load-tests
       steps:
           - name: Running load prod
