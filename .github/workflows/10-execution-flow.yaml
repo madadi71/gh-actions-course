@@ -16,7 +16,6 @@ jobs:
         run: echo "Lint and build"
   unit-test:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Run unit tests
         run: echo "Running tests..."
