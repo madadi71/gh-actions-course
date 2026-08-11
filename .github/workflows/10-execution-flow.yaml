@@ -1,54 +1,58 @@
-name: 10 - Controlling the execution flow
-
 on:
-   workflow_dispatch:
-       inputs:
-         pass-unit-test:
-           type: boolean
-           description: 'Wheter unit tests will pass or not'
-           default: true
+  workflow_dispatch:
+    inputs:
+      pass-unit-test:
+        type: boolean
+        description: 'Whether unit tests will pass or not'
+        default: true
 
 jobs:
-  lint-build:
+  lint_build: # اسم اصلاح شد به lint_build
     runs-on: ubuntu-latest
     steps:
       - name: Lint and build
         run: echo "Lint and build"
-  unit-test:
+
+  unit_test: # اسم اصلاح شد به unit_test
     runs-on: ubuntu-latest
     steps:
       - name: Run unit tests
         run: echo "Running tests..."
-      - name: Failing tests
+      - name: Falling tests
         if: ${{ !inputs.pass-unit-test }}
         run: exit 1
-  deploy-nonprod:
+
+  deploy_nonprod: # اسم اصلاح شد به deploy_nonprod
     runs-on: ubuntu-latest
     needs:
-      - lint-build
-      - unit-test
+      - lint_build # اسم Job اصلاح شد
+      - unit_test  # اسم Job اصلاح شد
     steps:
       - name: Deploying to nonprod
         run: echo "Deploying to nonprod..."
-  e2e-test:
+
+  e2e_test: # اسم اصلاح شد به e2e_test
     runs-on: ubuntu-latest
     needs:
-     - deploy-nonprod
+     - deploy_nonprod # اسم Job اصلاح شد
     steps:
         - name: Running E2E tests
           run: echo "Running E2E tests"
-  load-tests:
+
+  load_tests: # اسم اصلاح شد به load_tests
     runs-on: ubuntu-latest
     needs:
-      - deploy-nonprod
+      - deploy_nonprod # اسم Job اصلاح شد
     steps:
-    - name: Running E2E tests
+    # اسم step باید تغییر کند چون تکراری است
+    - name: Running load tests # اسم step اصلاح شد
       run: echo "Running load tests"
-  deploy-prod:
+
+  deploy_prod:
       runs-on: ubuntu-latest
       needs:
-          - e2e-test
-          - load-tests
+          - e2e_test # اسم Job اصلاح شد
+          - load_tests # اسم Job اصلاح شد
       steps:
-          - name: Running load prod
+          - name: Deploying to prod # اسم step اصلاح شد
             run: echo "Deploying to prod..."
