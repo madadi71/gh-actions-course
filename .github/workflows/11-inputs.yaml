@@ -8,7 +8,7 @@ on:
         description: Skip deployment and only print build output
         default: false
       target:
-        type: string
+        type: environment
         required: true
         description: Which environment to workflow will farget
       tag:
@@ -33,5 +33,3 @@ jobs:
       steps:
           - name: Deploy
             run: echo "Deploying to ${{ inputs.target }}"
-
-    
