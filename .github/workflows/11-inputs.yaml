@@ -7,29 +7,32 @@ on:
         type: boolean
         description: Skip deployment and only print build output
         default: false
+
       target:
         type: environment
         required: true
-        description: Which environment to workflow will farget
+        description: Which environment will the workflow target?
+
       tag:
-          type: choice
-          options: 
-            - v1
-            - v2
-            - v3
-          default: v3
-          description: Release form which to build and deploy
+        type: choice
+        options:
+          - v1
+          - v2
+          - v3
+        default: v3
+        description: Release tag to build and deploy
 
 jobs:
-  bulid:
+  build:
     runs-on: ubuntu-latest
     steps:
-       - name: Build
-         run: echo "Building from tag ${{ inputs.tag }}"
+      - name: Build
+        run: echo "Building from tag ${{ inputs.tag }}"
+
   deploy:
     runs-on: ubuntu-latest
     if: ${{ !inputs.dry-run }}
     environment: ${{ inputs.target }}
     steps:
-        - name: Deploy
-          run: echo "Deploying to ${{ inputs.target }}"
+      - name: Deploy
+        run: echo "Deploying to ${{ inputs.target }}"
